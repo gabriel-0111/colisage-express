@@ -1,0 +1,17 @@
+# Fichiers produits par build.ps1 (recompilés à chaque fois)
+bin/
+obj/
+dist/
+
+# Bibliothèques de SolidWorks : copiées depuis l'installation de SolidWorks par build.ps1,
+# elles appartiennent à Dassault Systèmes et ne doivent pas être redistribuées dans ce dépôt.
+SolidWorks.Interop.*.dll
+
+# Paquets de distribution et copies mises de côté
+*.zip
+*.old
+*.pdb
+
+# Divers Windows
+Thumbs.db
+desktop.ini

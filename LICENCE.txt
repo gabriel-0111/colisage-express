@@ -1,0 +1,23 @@
+﻿Colisage Express - add-in pour SolidWorks
+Copyright (c) 2026 LENDOMER Gabriel. Tous droits réservés.
+
+Ce logiciel (programme, installateur, fichiers produits par son code), sa documentation
+et son tutoriel sont la propriété de LENDOMER Gabriel, leur auteur.
+
+Sans l'autorisation écrite de l'auteur, il est interdit de :
+  - copier, redistribuer, vendre, louer ou prêter le logiciel ou son tutoriel ;
+  - le modifier, le décompiler, le désassembler ou en extraire le code ;
+  - retirer ou modifier les mentions d'auteur et de copyright ;
+  - présenter tout ou partie du logiciel comme l'oeuvre d'une autre personne.
+
+Son utilisation est réservée aux personnes à qui l'auteur l'a remis.
+Les documents créés avec le logiciel (assemblages, mises en plan, étiquettes,
+exports Excel) appartiennent à leur utilisateur ; la mention « Créé avec
+Colisage Express » qu'ils portent doit être conservée.
+
+LE LOGICIEL EST FOURNI « TEL QUEL », SANS GARANTIE D'AUCUNE SORTE.
+
+SolidWorks est une marque de Dassault Systèmes. Colisage Express est un add-in
+indépendant, ni affilié à Dassault Systèmes ni approuvé par lui.
+
+Contact : LENDOMER Gabriel.
