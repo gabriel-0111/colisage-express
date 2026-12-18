@@ -2,7 +2,7 @@
 
 > Anciennement « Calage de meubles ». Depuis la version 1.19.0, seul le nom affiché change. Les profils, les paramètres et le dossier d'installation gardent leur emplacement (`CalageMeubles`) : une nouvelle installation reprend tout. L'ancien `Installer-CalageMeubles.exe` copié dans le dossier d'installation est supprimé.
 
-Cet add-in ajoute un onglet **Colisage Express** dans le volet des tâches de SolidWorks. Il calcule le colisage de meubles sur palettes : combien de meubles par palette, combien de palettes, et ce qui limite le nombre.
+Cet add-in ajoute un onglet **Colisage Express** dans le volet des tâches de SolidWorks. Il calcule le colisage de meubles sur palettes.
 
 Les contraintes vérifiées sont la surface, la hauteur, le gerbage, la charge, le centre de gravité et le **nombre maximum de meubles par palette**.
 
