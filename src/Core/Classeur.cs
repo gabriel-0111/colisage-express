@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Reflection;
 using System.Collections.Generic;
 using System.Globalization;
 using System.IO;
@@ -9,6 +10,7 @@ using System.Text;
 namespace CalageMeubles.Core
 {
     /// <summary>Style d'une ligne de classeur.</summary>
+    [Obfuscation(Exclude = true, ApplyToMembers = true)]
     public enum StyleLigne
     {
         Normal = 0,

@@ -1,10 +1,12 @@
 ﻿using System;
+using System.Reflection;
 using System.Collections.Generic;
 using System.Globalization;
 using System.Linq;
 
 namespace CalageMeubles.Core
 {
+    [Obfuscation(Exclude = true, ApplyToMembers = true)]
     public enum Alignement
     {
         Gauche,
@@ -217,6 +219,8 @@ namespace CalageMeubles.Core
             return d;
         }
     }
+
+    [Obfuscation(Exclude = true, ApplyToMembers = true)]
 
     public enum VueStandard
     {

@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Reflection;
 using System.Collections.Generic;
 using System.Globalization;
 using System.Linq;
@@ -8,6 +9,7 @@ using System.Text;
 namespace CalageMeubles.Core
 {
     /// <summary>Format des feuilles de la mise en plan.</summary>
+    [Obfuscation(Exclude = true, ApplyToMembers = true)]
     public enum FormatFeuille
     {
         A3Paysage,
@@ -17,6 +19,8 @@ namespace CalageMeubles.Core
     }
 
     /// <summary>Réglages de l'onglet Mise en plan.</summary>
+    // Noms enregistrés dans les profils et parametres.json : jamais obscurcis.
+    [Obfuscation(Exclude = true, ApplyToMembers = true)]
     [DataContract(Name = "MiseEnPlan", Namespace = "")]
     public class MiseEnPlanSpec
     {
@@ -119,6 +123,7 @@ namespace CalageMeubles.Core
     }
 
     /// <summary>Côté vers lequel regarde la face avant d'un meuble posé (face vue de face dans SolidWorks, +Z du modèle).</summary>
+    [Obfuscation(Exclude = true, ApplyToMembers = true)]
     public enum FaceAvant
     {
         Avant,

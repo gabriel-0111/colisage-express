@@ -1,4 +1,5 @@
-using System;
+﻿using System;
+using System.Reflection;
 using System.Collections.Generic;
 using System.Globalization;
 using System.Linq;
@@ -12,6 +13,7 @@ namespace CalageMeubles.Core
     /// Largeur = dans le plan vertical qui suit la largeur (passe par les deux côtés) ;
     /// Horizontal = ceinture autour de la charge.
     /// </summary>
+    [Obfuscation(Exclude = true, ApplyToMembers = true)]
     public enum SensCerclage
     {
         Longueur,
@@ -20,6 +22,8 @@ namespace CalageMeubles.Core
     }
 
     /// <summary>Réglages de l'onglet Cerclage.</summary>
+    // Noms enregistrés dans les profils et parametres.json : jamais obscurcis.
+    [Obfuscation(Exclude = true, ApplyToMembers = true)]
     [DataContract(Name = "Cerclage", Namespace = "")]
     public class CerclageSpec
     {

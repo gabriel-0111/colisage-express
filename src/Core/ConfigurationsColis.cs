@@ -1,10 +1,12 @@
-using System;
+﻿using System;
+using System.Reflection;
 using System.Collections.Generic;
 using System.Linq;
 
 namespace CalageMeubles.Core
 {
     /// <summary>Sorte de composant d'un assemblage de colis, pour savoir quoi retirer dans chaque configuration.</summary>
+    [Obfuscation(Exclude = true, ApplyToMembers = true)]
     public enum FamilleComposant
     {
         Palette,

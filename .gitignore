@@ -15,3 +15,7 @@ SolidWorks.Interop.*.dll
 # Divers Windows
 Thumbs.db
 desktop.ini
+
+# Outil d'obscurcissement (Obfuscar 2.2.50, téléchargé depuis nuget.org) : pas dans le dépôt
+outils/
+

@@ -1,4 +1,5 @@
-using System;
+﻿using System;
+using System.Reflection;
 using System.Collections.Generic;
 using System.Globalization;
 using System.Linq;
@@ -7,6 +8,7 @@ using System.Runtime.Serialization;
 namespace CalageMeubles.Core
 {
     /// <summary>Matière du feuillard.</summary>
+    [Obfuscation(Exclude = true, ApplyToMembers = true)]
     public enum MatiereFeuillard
     {
         /// <summary>Polypropylène (PP) : léger, pour les colis courants.</summary>
@@ -16,6 +18,8 @@ namespace CalageMeubles.Core
     }
 
     /// <summary>Réglages du cerclage d'un carton (fenêtre Cerclage de l'espace Colisage carton).</summary>
+    // Noms enregistrés dans les profils et parametres.json : jamais obscurcis.
+    [Obfuscation(Exclude = true, ApplyToMembers = true)]
     [DataContract(Name = "CerclageCarton", Namespace = "")]
     public class CerclageCartonSpec
     {

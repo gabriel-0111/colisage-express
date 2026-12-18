@@ -1,9 +1,11 @@
-using System;
+﻿using System;
+using System.Reflection;
 using System.Collections.Generic;
 using System.Globalization;
 
 namespace CalageMeubles.Core
 {
+    [Obfuscation(Exclude = true, ApplyToMembers = true)]
     public enum LangueAffichage
     {
         Francais,

@@ -396,6 +396,19 @@ Optimisations (v1.40) :
 Avec un seul colis : vue d'ensemble cotée du carton, puis l'éclaté avec sa nomenclature (la nomenclature n'a sa propre
 feuille que si l'éclaté n'est pas coché). Calcul : `PlanColisKit`, `MiseEnPage.FeuillesColisKit` (testés).
 
+### Obscurcissement du code livré (v1.48)
+
+Le moteur (`CalageMeubles.Core.dll`) et l'add-in (`CalageMeubles.AddIn.dll`) embarqués dans l'installateur sont obscurcis
+par [Obfuscar](https://www.obfuscar.com/) 2.2.50 (licence MIT) : noms des classes, méthodes et champs remplacés, textes
+masqués. Réglages dans `obfuscar.xml` ; `build.ps1` lance l'outil après les tests (`-SansObscurcissement` pour s'en passer).
+
+- L'outil n'est pas dans le dépôt : copier le dossier `tools` du paquet NuGet `Obfuscar` 2.2.50 dans `outils\obfuscar`.
+- Restent lisibles, par `[Obfuscation(Exclude = true, ApplyToMembers = true)]` : `CalageAddin` (appelée par SolidWorks
+  et COM), les classes `[DataContract]` (noms enregistrés dans les profils et `parametres.json`) et les énumérations.
+- Les tests tournent sur le code normal (Obfuscar ne sait pas réécrire leur assemblage). Le code obscurci est contrôlé
+  par l'aperçu obscurci, qui dessine tous ses écrans (172, identiques octet pour octet à ceux du code normal).
+- `obj\obfusque\Mapping.txt` donne les anciens noms : il sert à relire un journal d'erreur. Ne pas le distribuer.
+
 ### Mise à jour par-dessus une version installée (v1.44)
 
 L'installateur dépose une copie de lui-même dans le dossier d'installation pour la désinstallation. Si l'ancienne copie est en lecture seule, cachée ou encore ouverte, elle est déverrouillée ou écartée sous un nom `.old` (supprimé à l'installation suivante) au lieu de bloquer avec « Copie refusée ». Si la copie échoue quand même, l'installation continue avec un avertissement : l'ancienne copie sert toujours à désinstaller. `/verifier` contrôle ces trois cas dans un dossier d'essai.

@@ -26,7 +26,7 @@ namespace CalageMeubles.Installateur
         public const string ProgId = "CalageMeubles.AddIn";
         public const string TypeAddIn = "CalageMeubles.AddIn.CalageAddin";
         public const string NomProduit = "Colisage Express (add-in SolidWorks)";
-        public const string Version = "1.47.0";
+        public const string Version = "1.48.0";
         public const string DllAddIn = "CalageMeubles.AddIn.dll";
         public const string NomExecutable = "Installer-ColisageExpress.exe";
         private const string AncienExecutable = "Installer-CalageMeubles.exe";

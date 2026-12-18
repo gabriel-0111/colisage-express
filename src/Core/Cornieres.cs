@@ -1,10 +1,12 @@
-using System;
+﻿using System;
+using System.Reflection;
 using System.Collections.Generic;
 using System.Globalization;
 using System.Linq;
 
 namespace CalageMeubles.Core
 {
+    [Obfuscation(Exclude = true, ApplyToMembers = true)]
     public enum EmplacementCorniere
     {
         Angle,

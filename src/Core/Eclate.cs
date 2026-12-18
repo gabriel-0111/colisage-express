@@ -1,10 +1,12 @@
-using System;
+﻿using System;
+using System.Reflection;
 using System.Collections.Generic;
 using System.Linq;
 
 namespace CalageMeubles.Core
 {
     /// <summary>Sorte de pièce d'une palette pleine (une ligne de nomenclature en regroupe une ou plusieurs).</summary>
+    [Obfuscation(Exclude = true, ApplyToMembers = true)]
     public enum PieceNomenclature
     {
         Palette,

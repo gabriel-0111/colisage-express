@@ -1,4 +1,5 @@
-using System;
+﻿using System;
+using System.Reflection;
 using System.Collections.Generic;
 using System.Globalization;
 using System.Linq;
@@ -10,6 +11,8 @@ namespace CalageMeubles.Core
     /// Réglages de l'onglet Filmage : film plastique transparent autour de la charge (côtés) et sur le dessus (coiffe).
     /// Le film entoure la charge et ses cornières ; le cerclage passe par-dessus.
     /// </summary>
+    // Noms enregistrés dans les profils et parametres.json : jamais obscurcis.
+    [Obfuscation(Exclude = true, ApplyToMembers = true)]
     [DataContract(Name = "Filmage", Namespace = "")]
     public class FilmageSpec
     {

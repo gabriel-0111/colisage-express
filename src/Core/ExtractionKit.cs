@@ -1,4 +1,5 @@
-using System;
+﻿using System;
+using System.Reflection;
 using System.Collections.Generic;
 using System.Globalization;
 using System.Linq;
@@ -28,6 +29,8 @@ namespace CalageMeubles.Core
         /// <summary>Pièce de la bibliothèque Toolbox (vis, écrou…) : toujours de la quincaillerie.</summary>
         public bool Toolbox { get; private set; }
     }
+
+    [Obfuscation(Exclude = true, ApplyToMembers = true)]
 
     public enum NaturePiece { Panneau, Quincaillerie, Autre }
 

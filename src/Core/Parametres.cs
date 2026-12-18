@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Reflection;
 using System.Globalization;
 using System.IO;
 using System.Runtime.Serialization;
@@ -7,12 +8,15 @@ using System.Text;
 
 namespace CalageMeubles.Core
 {
+    [Obfuscation(Exclude = true, ApplyToMembers = true)]
     public enum ThemeAffichage
     {
         Clair,
         Sombre,
         ContrasteEleve
     }
+
+    [Obfuscation(Exclude = true, ApplyToMembers = true)]
 
     public enum TailleTexte
     {
@@ -21,6 +25,8 @@ namespace CalageMeubles.Core
         TresGrande
     }
 
+    [Obfuscation(Exclude = true, ApplyToMembers = true)]
+
     public enum UniteLongueur
     {
         Millimetre,
@@ -28,6 +34,8 @@ namespace CalageMeubles.Core
         Metre,
         Pouce
     }
+
+    [Obfuscation(Exclude = true, ApplyToMembers = true)]
 
     public enum UniteMasse
     {
@@ -39,6 +47,8 @@ namespace CalageMeubles.Core
     /// Paramètres de l'utilisateur, communs à tous les profils : apparence du panneau et unités de saisie.
     /// Les calculs, les profils, le rapport et la mise en plan restent en mm et en kg : seule la saisie est convertie.
     /// </summary>
+    // Noms enregistrés dans les profils et parametres.json : jamais obscurcis.
+    [Obfuscation(Exclude = true, ApplyToMembers = true)]
     [DataContract(Name = "ParametresAffichage", Namespace = "")]
     public class ParametresAffichage
     {

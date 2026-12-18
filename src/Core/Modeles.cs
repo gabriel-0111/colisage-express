@@ -1,3 +1,4 @@
+﻿using System.Reflection;
 using System.Collections.Generic;
 using System.Runtime.Serialization;
 
@@ -7,6 +8,8 @@ namespace CalageMeubles.Core
     /// Caractéristiques de la palette. Toutes les longueurs sont en mm, les masses en kg.
     /// Repère : X = longueur de la palette, Z = largeur, Y = vertical (comme SolidWorks).
     /// </summary>
+    // Noms enregistrés dans les profils et parametres.json : jamais obscurcis.
+    [Obfuscation(Exclude = true, ApplyToMembers = true)]
     [DataContract(Name = "Palette", Namespace = "")]
     public class PaletteSpec
     {
@@ -68,6 +71,8 @@ namespace CalageMeubles.Core
     /// <summary>
     /// Un modèle de meuble à coliser (dimensions du colis, emballage compris).
     /// </summary>
+    // Noms enregistrés dans les profils et parametres.json : jamais obscurcis.
+    [Obfuscation(Exclude = true, ApplyToMembers = true)]
     [DataContract(Name = "Meuble", Namespace = "")]
     public class ModeleMeuble
     {
@@ -139,6 +144,8 @@ namespace CalageMeubles.Core
     ///   Dessus = les 4 arêtes du haut.
     /// Leur épaisseur est prise en compte dans le calcul : encombrement au sol et hauteur.
     /// </summary>
+    // Noms enregistrés dans les profils et parametres.json : jamais obscurcis.
+    [Obfuscation(Exclude = true, ApplyToMembers = true)]
     [DataContract(Name = "Cornieres", Namespace = "")]
     public class CornieresSpec
     {
@@ -225,6 +232,7 @@ namespace CalageMeubles.Core
     /// Contraintes susceptibles de limiter le nombre de meubles sur une palette.
     /// L'ordre sert d'ordre d'affichage.
     /// </summary>
+    [Obfuscation(Exclude = true, ApplyToMembers = true)]
     public enum Contrainte
     {
         MaximumSaisi,
@@ -240,6 +248,7 @@ namespace CalageMeubles.Core
     /// Avant = côté Z+, arrière = côté Z−, gauche = côté X−, droit = côté X+.
     /// L'ordre sert d'ordre d'affichage.
     /// </summary>
+    [Obfuscation(Exclude = true, ApplyToMembers = true)]
     public enum DepartPose
     {
         Centre,
@@ -253,6 +262,7 @@ namespace CalageMeubles.Core
     /// Face sur laquelle le colis est posé. Repère du modèle : X = longueur, Y = hauteur, Z = largeur.
     /// Debout = hauteur verticale ; SurLeDos = largeur verticale ; SurLeCote = longueur verticale.
     /// </summary>
+    [Obfuscation(Exclude = true, ApplyToMembers = true)]
     public enum OrientationMeuble
     {
         Debout,
@@ -261,6 +271,7 @@ namespace CalageMeubles.Core
     }
 
     /// <summary>D'où vient le maximum demandé pour un modèle.</summary>
+    [Obfuscation(Exclude = true, ApplyToMembers = true)]
     public enum SourceMaximum
     {
         Aucun,

@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Reflection;
 using System.Drawing;
 using System.Drawing.Imaging;
 using System.IO;
@@ -15,12 +16,14 @@ namespace CalageMeubles.AddIn
     /// Point d'entrée de l'add-in SolidWorks : ajoute l'onglet « Colisage Express » au volet des tâches.
     /// Enregistrement : RegAsm /codebase (voir installer.ps1), qui appelle EnregistrerCom.
     /// </summary>
+    // Classe appelée par SolidWorks et COM sous son nom : jamais obscurcie (voir obfuscar.xml).
+    [Obfuscation(Exclude = true, ApplyToMembers = true)]
     [ComVisible(true)]
     [Guid("8AEAE7AD-C4F8-4459-B437-E4C0B4BD0A27")]
     [ProgId("CalageMeubles.AddIn")]
     public class CalageAddin : ISwAddin
     {
-        public const string Version = "1.47.0";
+        public const string Version = "1.48.0";
 
         private const string Description = "Calcule le colisage de meubles sur palettes (surface, hauteur, gerbage, charge, centre de gravité, maximum par palette). " + Auteur.DroitsReservesFr;
 

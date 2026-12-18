@@ -7,8 +7,10 @@
     CalageMeubles.AddIn.dll    l'add-in SolidWorks
     CalageMeubles.Apercu.exe   le panneau seul, pour l'essayer sans SolidWorks
 
+  dans .\obj\obfusque : les mêmes fichiers obscurcis (Obfuscar), et Mapping.txt (à garder pour soi)
+
   et dans .\dist :
-    Installer-ColisageExpress.exe   programme d'installation en un seul fichier
+    Installer-ColisageExpress.exe   programme d'installation en un seul fichier (moteur et add-in obscurcis)
 
   Utilisation :
     .\build.ps1
@@ -16,7 +18,8 @@
 #>
 param(
     [string]$SolidWorks = "C:\Program Files\SOLIDWORKS Corp\SOLIDWORKS",
-    [switch]$SansTests
+    [switch]$SansTests,
+    [switch]$SansObscurcissement
 )
 
 $ErrorActionPreference = 'Stop'
@@ -78,13 +81,43 @@ function Compress-Fichier([string]$source, [string]$cible) {
     } finally { $entree.Dispose() }
 }
 
+# Obscurcissement (Obfuscar, voir obfuscar.xml) : le moteur et l'add-in livrés deviennent difficiles à relire une fois
+# décompilés. Les tests sont relancés sur le code obscurci, et c'est lui que l'installateur embarque.
+$livres = $bin
+if (-not $SansObscurcissement) {
+    $obfuscar = Join-Path $racine 'outils\obfuscar\Obfuscar.Console.exe'
+    if (-not (Test-Path $obfuscar)) {
+        throw "Obfuscar introuvable : $obfuscar. Téléchargez le paquet NuGet Obfuscar 2.2.50 (nuget.org) et copiez son dossier tools dans outils\obfuscar, ou compilez avec -SansObscurcissement."
+    }
+    $obfusque = Join-Path $racine 'obj\obfusque'
+    if (Test-Path $obfusque) { Remove-Item $obfusque -Recurse -Force }
+    Write-Host "Obscurcissement du moteur et de l'add-in..." -ForegroundColor Cyan
+    Push-Location $racine
+    try { $sortie = & $obfuscar (Join-Path $racine 'obfuscar.xml'); $code = $LASTEXITCODE } finally { Pop-Location }
+    if ($code -ne 0) { $sortie | ForEach-Object { Write-Host "  $_" }; throw "Échec de l'obscurcissement." }
+    # Les DLL de SolidWorks sont lues depuis bin, à côté des assemblages obscurcis.
+    foreach ($dll in $interops) { Copy-Item (Join-Path $bin $dll) $obfusque -Force }
+    if (-not $SansTests) {
+        # Contrôle du code obscurci : l'aperçu obscurci calcule le profil de démonstration et dessine tous ses écrans.
+        Write-Host "Contrôle du code obscurci (aperçu complet)..." -ForegroundColor Cyan
+        $controle = Join-Path $racine 'obj\controle-obfusque'
+        if (Test-Path $controle) { Remove-Item $controle -Recurse -Force }
+        New-Item -ItemType Directory -Force -Path $controle | Out-Null
+        $p = Start-Process (Join-Path $obfusque 'CalageMeubles.Apercu.exe') -ArgumentList "--capture `"$controle`"" -Wait -PassThru
+        $images = @(Get-ChildItem $controle -Filter *.png).Count
+        if ($p.ExitCode -ne 0 -or $images -lt 20) { throw "Le code obscurci ne fonctionne pas (aperçu : code $($p.ExitCode), $images images)." }
+        Write-Host "  $images écrans dessinés par le code obscurci" -ForegroundColor Green
+    }
+    $livres = $obfusque
+}
+
 $paquet = Join-Path $racine 'obj\paquet'
 New-Item -ItemType Directory -Force -Path $paquet | Out-Null
 Get-ChildItem -Path $paquet -Filter *.gz | Remove-Item -Force
 $ressources = @()
 foreach ($nom in @('CalageMeubles.AddIn.dll', 'CalageMeubles.Core.dll') + $interops) {
     $gz = Join-Path $paquet "$nom.gz"
-    Compress-Fichier (Join-Path $bin $nom) $gz
+    Compress-Fichier (Join-Path $livres $nom) $gz
     $ressources += "/resource:$gz,CalageMeubles.Fichier.$nom.gz"
 }
 

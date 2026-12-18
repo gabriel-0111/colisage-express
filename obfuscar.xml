@@ -1,0 +1,36 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Obscurcissement des fichiers livrés par l'installateur (Obfuscar 2.2.50, lancé par build.ps1).
+  Les trois assemblages sont traités ensemble : les références de l'un à l'autre suivent les nouveaux noms.
+  Le moteur et l'add-in obscurcis sont embarqués dans l'installateur ; l'aperçu obscurci sert à vérifier que
+  le code obscurci fonctionne encore (build.ps1 lui fait dessiner tous ses écrans). Les tests restent sur le code
+  normal : Obfuscar 2.2.50 ne sait pas réécrire leur assemblage (« Failed to resolve »).
+
+  Restent lisibles, grâce à [Obfuscation(Exclude = true, ApplyToMembers = true)] dans le code :
+    - CalageAddin, appelée par SolidWorks et COM sous son nom ;
+    - les classes [DataContract], dont les noms de champs sont enregistrés dans les profils et parametres.json.
+  Les méthodes des interfaces de SolidWorks gardent aussi leur nom (elles viennent d'un autre assemblage).
+
+  La table de correspondance (anciens noms → nouveaux) est écrite dans obj\obfusque\Mapping.txt :
+  elle permet de relire un journal d'erreur. Elle ne doit pas être distribuée.
+-->
+<Obfuscator>
+  <Var name="InPath" value=".\bin" />
+  <Var name="OutPath" value=".\obj\obfusque" />
+  <Var name="KeepPublicApi" value="false" />
+  <Var name="HidePrivateApi" value="true" />
+  <Var name="RenameProperties" value="true" />
+  <Var name="RenameEvents" value="true" />
+  <Var name="RenameFields" value="true" />
+  <Var name="HideStrings" value="true" />
+  <Var name="OptimizeMethods" value="true" />
+  <Var name="SuppressIldasm" value="true" />
+  <Var name="UseUnicodeNames" value="false" />
+  <Var name="ReuseNames" value="true" />
+  <Var name="XmlMapping" value="false" />
+  <Var name="RegenerateDebugInfo" value="false" />
+
+  <Module file="$(InPath)\CalageMeubles.Core.dll" />
+  <Module file="$(InPath)\CalageMeubles.AddIn.dll" />
+  <Module file="$(InPath)\CalageMeubles.Apercu.exe" />
+</Obfuscator>

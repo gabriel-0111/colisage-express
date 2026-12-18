@@ -5,4 +5,4 @@
 [assembly: AssemblyCompany("LENDOMER Gabriel")]
 [assembly: AssemblyCopyright("© 2026 LENDOMER Gabriel. Tous droits réservés.")]
 [assembly: AssemblyVersion("1.0.0.0")]
-[assembly: AssemblyFileVersion("1.47.0.0")]
+[assembly: AssemblyFileVersion("1.48.0.0")]

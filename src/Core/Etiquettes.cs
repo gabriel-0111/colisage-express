@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Reflection;
 using System.Collections.Generic;
 using System.Globalization;
 using System.Linq;
@@ -6,6 +7,7 @@ using System.Runtime.Serialization;
 
 namespace CalageMeubles.Core
 {
+    [Obfuscation(Exclude = true, ApplyToMembers = true)]
     public enum FormatEtiquette
     {
         /// <summary>100 × 150 mm : le format des imprimantes d'étiquettes.</summary>
@@ -17,6 +19,8 @@ namespace CalageMeubles.Core
     }
 
     /// <summary>Réglages des étiquettes d'un colis (palette ou carton) : pictogrammes de manutention et étiquette d'expédition.</summary>
+    // Noms enregistrés dans les profils et parametres.json : jamais obscurcis.
+    [Obfuscation(Exclude = true, ApplyToMembers = true)]
     [DataContract(Name = "Etiquettes", Namespace = "")]
     public class EtiquettesSpec
     {

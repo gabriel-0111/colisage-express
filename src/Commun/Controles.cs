@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Reflection;
 using System.Collections.Generic;
 using System.Drawing;
 using System.Drawing.Drawing2D;
@@ -46,6 +47,8 @@ namespace CalageMeubles.Commun
             }
         }
     }
+
+    [Obfuscation(Exclude = true, ApplyToMembers = true)]
 
     internal enum EtatEtape
     {
@@ -292,6 +295,8 @@ namespace CalageMeubles.Commun
             ImageAlign = ContentAlignment.MiddleCenter;
         }
     }
+
+    [Obfuscation(Exclude = true, ApplyToMembers = true)]
 
     internal enum TypeMessage
     {

@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Reflection;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
@@ -12,6 +13,8 @@ namespace CalageMeubles.Core
     /// Profil de colisage enregistré : palette, nombre maximum de meubles par palette,
     /// jeu d'emballage et tableau des meubles (avec leur « Maximum par palette »).
     /// </summary>
+    // Noms enregistrés dans les profils et parametres.json : jamais obscurcis.
+    [Obfuscation(Exclude = true, ApplyToMembers = true)]
     [DataContract(Name = "Profil", Namespace = "")]
     public class ProfilColisage
     {

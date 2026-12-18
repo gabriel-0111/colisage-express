@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Reflection;
 using System.Collections.Generic;
 using System.Linq;
 using System.Runtime.Serialization;
@@ -6,6 +7,8 @@ using System.Runtime.Serialization;
 namespace CalageMeubles.Core
 {
     /// <summary>Un panneau d'un meuble en kit (démonté). Dimensions en mm, poids d'un panneau en kg (0 = inconnu).</summary>
+    // Noms enregistrés dans les profils et parametres.json : jamais obscurcis.
+    [Obfuscation(Exclude = true, ApplyToMembers = true)]
     [DataContract(Name = "PanneauKit", Namespace = "")]
     public class PanneauKit
     {
@@ -40,6 +43,7 @@ namespace CalageMeubles.Core
     }
 
     /// <summary>Kit en plusieurs cartons : comment ils sont rangés dans l'assemblage SolidWorks.</summary>
+    [Obfuscation(Exclude = true, ApplyToMembers = true)]
     public enum DispositionCartons
     {
         /// <summary>Côte à côte, l'un derrière l'autre (selon la largeur).</summary>
@@ -51,6 +55,7 @@ namespace CalageMeubles.Core
     }
 
     /// <summary>Forme du carton, selon le code FEFCO.</summary>
+    [Obfuscation(Exclude = true, ApplyToMembers = true)]
     public enum StyleCarton
     {
         /// <summary>FEFCO 0201, caisse américaine : les rabats se rejoignent au milieu.</summary>
@@ -67,6 +72,8 @@ namespace CalageMeubles.Core
     /// Colisage d'un meuble en kit : les panneaux empilés à plat, un intercalaire en carton entre deux couches,
     /// le sachet de quincaillerie, puis le carton autour.
     /// </summary>
+    // Noms enregistrés dans les profils et parametres.json : jamais obscurcis.
+    [Obfuscation(Exclude = true, ApplyToMembers = true)]
     [DataContract(Name = "KitSpec", Namespace = "")]
     public class KitSpec
     {

@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Reflection;
 using System.Collections.Generic;
 using System.Globalization;
 using System.Linq;
@@ -7,6 +8,7 @@ using System.Text;
 namespace CalageMeubles.Core
 {
     /// <summary>Face du colis où coller les étiquettes. Avant = face vue de face (Z+), gauche = côté X−, dessus = Y+.</summary>
+    [Obfuscation(Exclude = true, ApplyToMembers = true)]
     public enum FaceEtiquette
     {
         Avant = 0,
@@ -15,6 +17,8 @@ namespace CalageMeubles.Core
         Droite = 3,
         Dessus = 4
     }
+
+    [Obfuscation(Exclude = true, ApplyToMembers = true)]
 
     public enum NatureEtiquette
     {
