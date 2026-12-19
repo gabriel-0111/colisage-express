@@ -1,10 +1,49 @@
-﻿# Colisage Express : add-in SolidWorks
+﻿![Colisage Express](docs/images/banniere.png)
+
+# Colisage Express : add-in SolidWorks
 
 > Anciennement « Calage de meubles ». Depuis la version 1.19.0, seul le nom affiché change. Les profils, les paramètres et le dossier d'installation gardent leur emplacement (`CalageMeubles`) : une nouvelle installation reprend tout. L'ancien `Installer-CalageMeubles.exe` copié dans le dossier d'installation est supprimé.
 
 Cet add-in ajoute un onglet **Colisage Express** dans le volet des tâches de SolidWorks. Il calcule le colisage de meubles sur palettes.
 
 Les contraintes vérifiées sont la surface, la hauteur, le gerbage, la charge, le centre de gravité et le **nombre maximum de meubles par palette**.
+
+## Aperçu
+
+Ces images viennent de la version 1.48. Les données sont un exemple, avec des adresses fictives.
+
+<table>
+<tr>
+<td width="62%"><img src="docs/images/resultats-palette.png" alt="Onglet Résultats du colisage palette"></td>
+<td width="38%"><img src="docs/images/colisage-carton.png" alt="Onglet Carton du colisage carton"></td>
+</tr>
+<tr>
+<td><b>Colisage palette</b> : nombre de palettes par modèle, contrainte limitante et rapport détaillé.</td>
+<td><b>Colisage carton</b> : meuble en kit, carton FEFCO, mousse, sachet de quincaillerie.</td>
+</tr>
+</table>
+
+**Mise en plan générée dans SolidWorks** : vue d'ensemble de la palette pleine avec ses cotes, puis une feuille par colis avec une vue éclatée et une nomenclature.
+
+<table>
+<tr>
+<td width="50%"><img src="docs/images/mise-en-plan-palette.png" alt="Mise en plan de la palette"></td>
+<td width="50%"><img src="docs/images/mise-en-plan-colis.png" alt="Mise en plan d'un colis en kit"></td>
+</tr>
+</table>
+
+<table>
+<tr>
+<td width="30%"><img src="docs/images/etiquette-expedition.png" alt="Étiquette d'expédition"></td>
+<td width="70%"><img src="docs/images/excel-colis.png" alt="Export Excel d'un colis"></td>
+</tr>
+<tr>
+<td><b>Étiquettes</b> d'expédition et de manutention, sur la 3D et la mise en plan.</td>
+<td><b>Export Excel</b> : une feuille par colis, au style de SolidWorks.</td>
+</tr>
+</table>
+
+Le mode d'emploi complet, avec des captures annotées, est le PDF [Tutoriel Colisage Express](Tutoriel%20Colisage%20Express.pdf).
 
 ## Installer (un seul fichier)
 
